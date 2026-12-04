@@ -15,7 +15,7 @@ from bs4 import BeautifulSoup
 from geopy import Point
 from geopy.distance import distance
 from requests.exceptions import ConnectTimeout
-from restfly.errors import NotFoundError
+from restfly.errors import NotFoundError, NotImplementedError
 
 from ....data import (
     ID,
@@ -25,7 +25,7 @@ from ....data import (
     store,
     BlockingRestAPI, get_package_version,
 )
-from ....exceptions import APIFeatureMissingError, APIConnectionError
+from ....exceptions import APIConnectionError
 from ....mixins import InternetAccessInterface, InternetMetricsInterface
 from ... import ConnectingTrain
 
@@ -46,7 +46,7 @@ class ICEPortalAPI(ThreadedRestAPI):
     def bap_service_status(self) -> dict[str, Any]:
         try:
             return self.get("bap/api/bap-service-status").json()
-        except (JSONDecodeError, APIFeatureMissingError):
+        except (JSONDecodeError, NotFoundError, NotImplementedError):
             return {'status': 'false'}
 
     @store('trip')
@@ -176,7 +176,7 @@ class ICEPortalInternetInterface(InternetAccessInterface, InternetMetricsInterfa
     def limit(self) -> float | None:
         try:
             usage_info = self._api.get('usage_info/')
-        except APIFeatureMissingError:
+        except NotFoundError:
             return None
         return usage_info.json()['limit']
 
@@ -184,7 +184,7 @@ class ICEPortalInternetInterface(InternetAccessInterface, InternetMetricsInterfa
     def used(self) -> None:
         try:
             usage_info = self._api.get('usage_info/')
-        except APIFeatureMissingError:
+        except NotFoundError:
             return None
         return usage_info.json()['used']  # TODO: verify attribute
 

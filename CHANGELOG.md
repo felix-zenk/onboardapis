@@ -11,7 +11,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 ### Removed
 
-## [2.1.1] - 2026-04-13
+## [2.1.2] - 2026-12-04
+
+### Changed
+
+- Updated ICE train name mapping
+
+### Fixed
+
+- 404 errors were not caught correctly for ``ICEPortalAPI.bap_service_status`` ([Issue#5](https://github.com/felix-zenk/onboardapis/issues/5)) 
+
+## [2.1.1] - 2026-04-14
 
 ### Changed
 
@@ -143,7 +153,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `RailnetRegio` class
 - `ICEPortal` class
 
-[unreleased]: https://github.com/felix-zenk/onboardapis/compare/2.1.1...HEAD
+[unreleased]: https://github.com/felix-zenk/onboardapis/compare/2.1.2...HEAD
+[2.1.2]: https://github.com/felix-zenk/onboardapis/compare/2.1.1...2.1.2
 [2.1.1]: https://github.com/felix-zenk/onboardapis/compare/2.1.0...2.1.1
 [2.1.0]: https://github.com/felix-zenk/onboardapis/compare/2.0.0...2.1.0
 [2.0.0]: https://github.com/felix-zenk/onboardapis/compare/v1.3.2...2.0.0
